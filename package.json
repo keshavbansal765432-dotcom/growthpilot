@@ -1,0 +1,56 @@
+{
+  "name": "growthpilot",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3000",
+    "build": "next build",
+    "start": "next start -p 3000",
+    "typecheck": "tsc --noEmit",
+    "db:init": "tsx --env-file-if-exists=.env scripts/db-init.ts",
+    "db:local:init": "bash scripts/db-local.sh init",
+    "db:local:up": "bash scripts/db-local.sh start",
+    "db:local:down": "bash scripts/db-local.sh stop",
+    "db:up": "docker compose up -d db",
+    "db:down": "docker compose down",
+    "db:reset": "tsx --env-file-if-exists=.env scripts/db-reset.ts",
+    "seed": "tsx --env-file-if-exists=.env scripts/seed.ts",
+    "smoke": "tsx --env-file-if-exists=.env scripts/smoke.ts",
+    "worker": "tsx --env-file-if-exists=.env worker/index.ts",
+    "verify:plan": "tsx --env-file-if-exists=.env scripts/verify-plan.ts",
+    "verify:encryption": "tsx --env-file-if-exists=.env scripts/verify-encryption.ts",
+    "verify:credentials": "tsx --env-file-if-exists=.env scripts/verify-credentials.ts",
+    "creds:rotate": "tsx --env-file-if-exists=.env scripts/rotate-credentials.ts",
+    "db:neon:init": "tsx --env-file-if-exists=.env.local scripts/db-init.ts",
+    "smoke:neon": "tsx --env-file-if-exists=.env.local scripts/smoke.ts"
+  },
+  "dependencies": {
+    "@atproto/api": "^0.13.35",
+    "@electric-sql/pglite": "^0.2.17",
+    "clsx": "^2.1.1",
+    "drizzle-orm": "^0.38.3",
+    "lucide-react": "^0.468.0",
+    "nanoid": "^5.0.9",
+    "next": "^15.1.3",
+    "nodemailer": "^6.9.16",
+    "postgres": "^3.4.11",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tailwind-merge": "^2.6.0",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/nodemailer": "^6.4.17",
+    "@types/react": "^19.0.2",
+    "@types/react-dom": "^19.0.2",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
+  }
+}

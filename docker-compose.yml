@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: growthpilot-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: growthpilot
+      POSTGRES_PASSWORD: growthpilot
+      POSTGRES_DB: growthpilot
+    ports:
+      - "5432:5432"
+    volumes:
+      - growthpilot_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U growthpilot -d growthpilot"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+volumes:
+  growthpilot_pgdata:
